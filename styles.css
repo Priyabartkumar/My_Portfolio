@@ -97,6 +97,22 @@ ul {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  cursor: pointer;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.nav__status:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.hero__meta-right {
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.hero__meta-right:hover {
+  color: var(--accent);
 }
 
 .status-dot {

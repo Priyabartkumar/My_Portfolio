@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
     hamburger.classList.toggle('active');
   });
 
-  mobileMenu.querySelectorAll('.mobile-menu__link').forEach(link => {
+  mobileMenu.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
       mobileMenu.classList.remove('active');
       hamburger.classList.remove('active');

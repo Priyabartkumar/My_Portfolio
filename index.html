@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <!-- Navigation -->
@@ -19,9 +19,9 @@
       <a href="#stack" class="nav__link">/ STACK</a>
       <a href="#contact" class="nav__link">/ CONTACT</a>
     </div>
-    <div class="nav__status">
+    <a href="#contact" class="nav__status" aria-label="Available for work — jump to contact">
       <span class="status-dot"></span> AVAILABLE
-    </div>
+    </a>
     <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu">
       <span></span><span></span><span></span>
     </button>
@@ -33,9 +33,9 @@
     <a href="#about" class="mobile-menu__link">/ ABOUT</a>
     <a href="#stack" class="mobile-menu__link">/ STACK</a>
     <a href="#contact" class="mobile-menu__link">/ CONTACT</a>
-    <div class="nav__status" style="margin-top:1rem;">
+    <a href="#contact" class="nav__status" style="margin-top:1rem;" aria-label="Available for work — jump to contact">
       <span class="status-dot"></span> AVAILABLE
-    </div>
+    </a>
   </div>
 
   <!-- Hero Section -->
@@ -44,7 +44,7 @@
     <div class="hero__content">
       <div class="hero__meta">
         <span class="hero__meta-left">PORTFOLIO / 2025 &nbsp;&nbsp;&nbsp; B.TECH - CSE</span>
-        <span class="hero__meta-right">// AVAILABLE FOR WORK</span>
+        <a href="#contact" class="hero__meta-right">// AVAILABLE FOR WORK</a>
       </div>
       <p class="hero__greeting">&lt; HELLO, WORLD. I'M</p>
       <h1 class="hero__name">
