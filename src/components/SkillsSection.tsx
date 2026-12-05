@@ -20,8 +20,8 @@ export function SkillsSection() {
       <div className="mx-auto max-w-6xl">
         <div data-reveal className="max-w-2xl">
           <span className="label">05 / Stack</span>
-          <h2 className="mt-3 font-display text-[clamp(1.9rem,4.4vw,3.2rem)] leading-[1.02] font-light text-balance text-ink">
-            The <span className="text-cyan-core">tools</span> I reach for.
+          <h2 className="mt-3 font-display text-[clamp(2.1rem,4.8vw,3.5rem)] leading-[1.04] font-normal text-balance text-ink">
+            The <span className="text-signal">tools</span> I reach for.
           </h2>
         </div>
       </div>
@@ -35,10 +35,10 @@ export function SkillsSection() {
           {[...marqueeSkills, ...marqueeSkills].map((s, i) => (
             <span
               key={`${s}-${i}`}
-              className="font-display text-lg font-light whitespace-nowrap text-ink-faint"
+              className="font-display text-xl whitespace-nowrap text-ink-faint"
             >
               {s}
-              <span className="ml-8 text-cyan-core/40">·</span>
+              <span className="ml-8 text-signal/40">·</span>
             </span>
           ))}
         </div>
@@ -84,7 +84,7 @@ export function SkillsSection() {
                   }}
                 />
                 <span className="label">/ {group.index}</span>
-                <h3 className="font-display text-sm font-medium text-ink">{group.title}</h3>
+                <h3 className="font-body text-sm font-medium text-ink">{group.title}</h3>
               </header>
 
               <ul className="mt-4 space-y-2">

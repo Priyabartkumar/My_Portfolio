@@ -58,7 +58,7 @@ export function ProjectPanel() {
         role="dialog"
         aria-label={`${project.name} — project details`}
         tabIndex={-1}
-        className="glass holo-sheen pointer-events-auto relative max-h-[78svh] w-full overflow-y-auto overscroll-contain rounded-t-2xl outline-none lg:max-h-none lg:h-full lg:w-[min(27rem,38vw)] lg:rounded-none lg:rounded-l-2xl"
+        className="glass panel-grain pointer-events-auto relative max-h-[78svh] w-full overflow-y-auto overscroll-contain rounded-t-2xl outline-none lg:max-h-none lg:h-full lg:w-[min(27rem,38vw)] lg:rounded-none lg:rounded-l-2xl"
         style={{ animation: 'nm-rise 0.5s cubic-bezier(0.16,1,0.3,1) both' }}
       >
         {/* top edge light */}
@@ -76,7 +76,7 @@ export function ProjectPanel() {
             >
               {cluster.shortName} · {project.category}
             </span>
-            <h3 className="mt-1 font-display text-[1.35rem] leading-tight font-medium text-ink">
+            <h3 className="mt-1 font-display text-[1.5rem] leading-tight font-normal text-ink">
               {project.name}
             </h3>
           </div>
@@ -84,7 +84,7 @@ export function ProjectPanel() {
             type="button"
             onClick={() => setSelected(null)}
             aria-label="Close project details"
-            className="shrink-0 rounded-full border border-hairline p-2 text-ink-dim transition-colors hover:border-cyan-core/50 hover:text-cyan-core"
+            className="shrink-0 rounded-full border border-hairline p-2 text-ink-dim transition-colors hover:border-signal/50 hover:text-signal"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               <line x1="18" y1="6" x2="6" y2="18" />
@@ -121,7 +121,7 @@ export function ProjectPanel() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0"
                 style={{
-                  background: `linear-gradient(to top, rgba(4,6,15,0.5), transparent 55%), radial-gradient(120% 80% at 50% 120%, ${accent}22, transparent 60%)`,
+                  background: `linear-gradient(to top, rgba(10,11,10,0.55), transparent 55%), radial-gradient(120% 80% at 50% 120%, ${accent}22, transparent 60%)`,
                 }}
               />
             </figure>
@@ -171,7 +171,7 @@ export function ProjectPanel() {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 rounded-full border border-hairline px-4 py-2 font-mono text-[0.6rem] tracking-[0.18em] text-ink uppercase transition-colors hover:border-cyan-core/50 hover:text-cyan-core"
+                className="flex items-center gap-2 rounded-full border border-hairline px-4 py-2 font-mono text-[0.6rem] tracking-[0.18em] text-ink uppercase transition-colors hover:border-signal/50 hover:text-signal"
               >
                 Repository <Arrow />
               </a>

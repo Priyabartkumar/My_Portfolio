@@ -31,11 +31,11 @@ export function ScrollProgress() {
       </span>
       <div className="relative w-px flex-1 bg-hairline">
         <div
-          className="absolute inset-x-0 top-0 origin-top bg-linear-to-b from-cyan-core to-violet-core"
+          className="absolute inset-x-0 top-0 origin-top bg-linear-to-b from-signal to-verdigris"
           style={{ height: '100%', transform: 'scaleY(var(--nm-page, 0))' }}
         />
         <span
-          className="absolute left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-cyan-core shadow-[0_0_10px_var(--color-cyan-core)]"
+          className="absolute left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-signal shadow-[0_0_10px_var(--color-signal)]"
           style={{ top: 'calc(var(--nm-page, 0) * 100%)' }}
         />
       </div>

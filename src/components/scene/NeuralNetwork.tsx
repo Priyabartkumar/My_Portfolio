@@ -250,7 +250,7 @@ export function NeuralNetwork({ graph }: Props) {
       const to = flip ? a : b
       sStart.set([from.position.x, from.position.y, from.position.z], i * 3)
       sEnd.set([to.position.x, to.position.y, to.position.z], i * 3)
-      mixed.copy(a.color).lerp(b.color, 0.5).lerp(new THREE.Color('#ffffff'), 0.25)
+      mixed.copy(a.color).lerp(b.color, 0.5).lerp(new THREE.Color('#fff4e2'), 0.25)
       sCol.set([mixed.r, mixed.g, mixed.b], i * 3)
       sOffset[i] = Math.random()
       sSpeed[i] = 0.12 + Math.random() * 0.26

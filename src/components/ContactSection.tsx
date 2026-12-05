@@ -3,26 +3,9 @@
  * shows through behind the copy, and a CSS synapse ring pulses underneath.
  */
 
-import { useEffect, useState } from 'react'
 import { profile } from '../data/profile'
 
 export function ContactSection() {
-  const [hasResume, setHasResume] = useState(false)
-
-  // Only show the resume button if the file is actually there.
-  useEffect(() => {
-    let alive = true
-    fetch(profile.resumeUrl, { method: 'HEAD' })
-      .then((r) => {
-        const type = r.headers.get('content-type') ?? ''
-        if (alive && r.ok && type.includes('pdf')) setHasResume(true)
-      })
-      .catch(() => {})
-    return () => {
-      alive = false
-    }
-  }, [])
-
   return (
     <section
       id="contact"
@@ -34,7 +17,7 @@ export function ContactSection() {
         {[0, 1, 2].map((i) => (
           <span
             key={i}
-            className="absolute rounded-full border border-cyan-core/10"
+            className="absolute rounded-full border border-signal/12"
             style={{
               width: `${34 + i * 20}vmin`,
               height: `${34 + i * 20}vmin`,
@@ -46,7 +29,7 @@ export function ContactSection() {
           className="absolute h-[52vmin] w-[52vmin] rounded-full blur-3xl"
           style={{
             background:
-              'radial-gradient(circle, rgba(0,229,255,0.1), rgba(124,92,255,0.07) 45%, transparent 70%)',
+              'radial-gradient(circle, rgba(232,163,60,0.1), rgba(79,163,140,0.07) 45%, transparent 70%)',
           }}
         />
       </div>
@@ -59,10 +42,10 @@ export function ContactSection() {
         <h2
           data-reveal
           style={{ ['--reveal-delay' as string]: '80ms' }}
-          className="mt-4 font-display text-[clamp(2rem,5.6vw,4rem)] leading-[1.02] font-light text-balance text-ink"
+          className="mt-4 font-display text-[clamp(2.2rem,6vw,4.3rem)] leading-[1.02] font-normal text-balance text-ink"
         >
           Have an idea?
-          <span className="block text-cyan-core">Let&rsquo;s build something intelligent.</span>
+          <span className="block text-signal">Let&rsquo;s build something intelligent.</span>
         </h2>
 
         <p
@@ -80,7 +63,7 @@ export function ContactSection() {
         >
           <a
             href={`mailto:${profile.email}`}
-            className="group flex items-center gap-2.5 rounded-full bg-cyan-core px-6 py-3 font-mono text-[0.62rem] tracking-[0.2em] text-void uppercase transition-transform hover:-translate-y-0.5"
+            className="group flex items-center gap-2.5 rounded-full bg-signal px-6 py-3 font-mono text-[0.62rem] tracking-[0.2em] text-void uppercase transition-transform hover:-translate-y-0.5"
           >
             {profile.email}
             <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
@@ -88,15 +71,14 @@ export function ContactSection() {
             </span>
           </a>
 
-          {hasResume && (
-            <a
-              href={profile.resumeUrl}
-              download
-              className="flex items-center gap-2 rounded-full border border-hairline px-6 py-3 font-mono text-[0.62rem] tracking-[0.2em] text-ink uppercase transition-colors hover:border-cyan-core/50 hover:text-cyan-core"
-            >
-              Download résumé
-            </a>
-          )}
+          <a
+            href={profile.resumeUrl}
+            download={profile.resumeFilename}
+            className="flex items-center gap-2 rounded-full border border-hairline px-6 py-3 font-mono text-[0.62rem] tracking-[0.2em] text-ink uppercase transition-colors hover:border-signal/50 hover:text-signal"
+          >
+            <DownloadIcon />
+            Résumé — PDF
+          </a>
         </div>
 
         <ul
@@ -142,6 +124,25 @@ export function ContactSection() {
   )
 }
 
+/** Tray-and-arrow, drawn rather than pulled from an icon set. */
+export const DownloadIcon = () => (
+  <svg
+    width="11"
+    height="11"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M12 3v12" />
+    <polyline points="7 10 12 15 17 10" />
+    <path d="M4 20h16" />
+  </svg>
+)
+
 function SocialCard({
   href,
   label,
@@ -159,12 +160,12 @@ function SocialCard({
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="glass flex items-center gap-4 rounded-xl px-5 py-4 text-left transition-all hover:-translate-y-0.5 hover:border-cyan-core/35"
+        className="glass flex items-center gap-4 rounded-xl px-5 py-4 text-left transition-all hover:-translate-y-0.5 hover:border-signal/35"
       >
-        <span className="text-cyan-core">{icon}</span>
+        <span className="text-signal">{icon}</span>
         <span className="min-w-0">
           <span className="label block">{label}</span>
-          <span className="mt-0.5 block truncate font-display text-sm text-ink">{value}</span>
+          <span className="mt-0.5 block truncate font-body text-sm font-medium text-ink">{value}</span>
         </span>
         <span aria-hidden="true" className="ml-auto text-ink-faint">
           ↗

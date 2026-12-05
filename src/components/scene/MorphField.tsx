@@ -124,7 +124,7 @@ export function MorphField({ portrait, brain }: Props) {
       pos: new THREE.Vector3(...c.anchor).multiplyScalar(BRAIN_SCALE),
       color: new THREE.Color(c.color),
     }))
-    const base = new THREE.Color('#4f74b4')
+    const base = new THREE.Color('#8d8373')
     const tmp = new THREE.Color()
     const p = new THREE.Vector3()
 
@@ -146,9 +146,9 @@ export function MorphField({ portrait, brain }: Props) {
           best = a
         }
       }
-      // Falloff: near an anchor the domain colour dominates, far out it is ice.
-      const influence = Math.max(0, 1 - Math.sqrt(bestD) / 2.1)
-      tmp.copy(base).lerp(anchors[best].color, influence * 0.85)
+      // Falloff: near an anchor the domain colour dominates, far out it is ash.
+      const influence = Math.max(0, 1 - Math.sqrt(bestD) / 2.5)
+      tmp.copy(base).lerp(anchors[best].color, influence * 0.95)
       // The stem and cerebellum stay cool and neutral.
       if (brain.region[i] > 0.5) tmp.lerp(base, 0.55)
 

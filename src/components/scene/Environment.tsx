@@ -74,8 +74,8 @@ export function Dust({ count }: { count: number }) {
     const scale = new Float32Array(count)
     const color = new Float32Array(count * 3)
 
-    const cool = new THREE.Color('#9fd4ff')
-    const warm = new THREE.Color('#7c5cff')
+    const cool = new THREE.Color('#cfc6b4')
+    const warm = new THREE.Color('#e8a33c')
     const tmp = new THREE.Color()
 
     for (let i = 0; i < count; i++) {
@@ -173,9 +173,9 @@ function Nebula({
 export function Atmosphere() {
   return (
     <group>
-      <Nebula color="#0d4a7a" position={[-6, 2.5, -9]} scale={22} opacity={0.3} />
-      <Nebula color="#4a2a9a" position={[7, -3, -11]} scale={26} opacity={0.26} />
-      <Nebula color="#00586b" position={[1, 5, -14]} scale={18} opacity={0.18} />
+      <Nebula color="#4d3011" position={[-6, 2.5, -9]} scale={22} opacity={0.34} />
+      <Nebula color="#123b33" position={[7, -3, -11]} scale={26} opacity={0.26} />
+      <Nebula color="#1b2630" position={[1, 5, -14]} scale={18} opacity={0.2} />
     </group>
   )
 }

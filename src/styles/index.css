@@ -1,32 +1,40 @@
 @import 'tailwindcss';
 
 @theme {
-  /* ---- Neural Mind palette ---------------------------------------- */
-  --color-void: #04060f;
-  --color-abyss: #070b1a;
-  --color-midnight: #0b1328;
-  --color-slate-deep: #121c38;
+  /* ---------------------------------------------------------------
+     PALETTE — "Graphite & Brass"
+     A warm-neutral graphite ground (never navy), bone-white type, and
+     four signal colours borrowed from instruments and oxidised metal:
+     brass, pewter, madder, verdigris. Hues sit at 38° / 205° / 352° /
+     165°, so they stay separable even through additive glow.
+     --------------------------------------------------------------- */
+  --color-void: #0a0b0a;
+  --color-abyss: #0f100f;
+  --color-midnight: #151716;
+  --color-surface: #1d201e;
 
-  --color-cyan-core: #00e5ff;
-  --color-cyan-soft: #6ff2ff;
-  --color-ice: #9fd4ff;
-  --color-violet-core: #7c5cff;
-  --color-violet-soft: #b39bff;
+  /* primary signal: brass filament */
+  --color-signal: #e8a33c;
+  --color-signal-soft: #f3c882;
+  /* secondary: oxidised copper */
+  --color-verdigris: #4fa38c;
+  --color-verdigris-soft: #8fcdba;
+  --color-bone: #dcd3c2;
 
-  /* cluster identities */
-  --color-cluster-ai: #00e5ff;
-  --color-cluster-se: #5b8cff;
-  --color-cluster-ds: #b39bff;
-  --color-cluster-web3: #4ff0c4;
+  /* domain identities */
+  --color-cluster-ai: #e8a33c;
+  --color-cluster-se: #6f93ae;
+  --color-cluster-ds: #c96076;
+  --color-cluster-web3: #4fa38c;
 
-  --color-ink: #e9f2ff;
-  --color-ink-dim: #93a3c4;
-  --color-ink-faint: #5b6c90;
-  --color-hairline: rgb(126 168 255 / 0.14);
+  --color-ink: #ede7db;
+  --color-ink-dim: #a3998a;
+  --color-ink-faint: #6b6358;
+  --color-hairline: rgb(226 214 194 / 0.13);
 
-  --font-display: 'Space Grotesk', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
-  --font-mono: 'Space Mono', ui-monospace, monospace;
+  --font-display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
 @layer base {
@@ -59,18 +67,32 @@
     isolation: isolate;
   }
 
+  /* Film grain over the whole frame. One static composited layer; it is what
+     keeps the gradients from looking plotted rather than printed. */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.4;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+
   a {
     color: inherit;
     text-decoration: none;
   }
 
   ::selection {
-    background: var(--color-cyan-core);
+    background: var(--color-signal);
     color: var(--color-void);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-cyan-core);
+    outline: 2px solid var(--color-signal);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -80,17 +102,17 @@
     touch-action: pan-y;
   }
 
-  /* Thin, dark scrollbar so it doesn't break the cinematic frame */
+  /* Thin, warm scrollbar so it sits inside the frame instead of on top of it */
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgb(124 92 255 / 0.4) transparent;
+    scrollbar-color: rgb(232 163 60 / 0.3) transparent;
   }
   *::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
   *::-webkit-scrollbar-thumb {
-    background: rgb(124 92 255 / 0.35);
+    background: rgb(232 163 60 / 0.28);
     border-radius: 99px;
   }
   *::-webkit-scrollbar-track {
@@ -99,41 +121,40 @@
 }
 
 @layer components {
-  /* ---- Holographic glass panel ------------------------------------ */
+  /* ---- Panel: smoked graphite, bone hairline, one warm bounce ----- */
   .glass {
     background: linear-gradient(
-      155deg,
-      rgb(18 28 56 / 0.74) 0%,
-      rgb(8 13 30 / 0.82) 55%,
-      rgb(10 16 36 / 0.78) 100%
+      158deg,
+      rgb(29 32 30 / 0.78) 0%,
+      rgb(15 16 15 / 0.86) 58%,
+      rgb(19 20 18 / 0.82) 100%
     );
-    backdrop-filter: blur(22px) saturate(140%);
-    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    backdrop-filter: blur(20px) saturate(104%);
+    -webkit-backdrop-filter: blur(20px) saturate(104%);
     border: 1px solid var(--color-hairline);
     box-shadow:
-      0 1px 0 0 rgb(159 212 255 / 0.1) inset,
-      0 24px 70px -30px rgb(0 0 0 / 0.9),
-      0 0 60px -40px rgb(0 229 255 / 0.5);
+      0 1px 0 0 rgb(237 231 219 / 0.07) inset,
+      0 24px 70px -34px rgb(0 0 0 / 0.92),
+      0 0 50px -42px rgb(232 163 60 / 0.55);
   }
 
-  /* Scanline sheen used on project panels */
-  .holo-sheen::after {
+  /* Paper tooth on panels — the same grain, finer, so cards read as stock */
+  .panel-grain::after {
     content: '';
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: repeating-linear-gradient(
-      to bottom,
-      transparent 0 3px,
-      rgb(159 212 255 / 0.035) 3px 4px
-    );
-    mix-blend-mode: screen;
+    opacity: 0.5;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23p)' opacity='0.5'/%3E%3C/svg%3E");
+    background-size: 120px 120px;
   }
 
   .label {
     font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.22em;
+    font-size: 0.66rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--color-ink-faint);
   }
@@ -151,6 +172,15 @@
 
   .hairline-box {
     border: 1px solid var(--color-hairline);
+  }
+
+  /* Numerals set in the display face, for hand-set section indices */
+  .numeral {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.05rem;
+    line-height: 1;
+    color: var(--color-signal);
   }
 }
 

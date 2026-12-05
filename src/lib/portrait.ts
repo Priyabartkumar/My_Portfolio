@@ -126,12 +126,13 @@ export async function samplePortrait(
     positions[n * 3 + 1] = (0.5 - v) * scaleY
     positions[n * 3 + 2] = bow + (l - 0.5) * 0.16
 
-    // Grade toward the scene palette, and let detail burn hotter so features
-    // read through the additive blend instead of washing into the flat areas.
+    // Grade toward the scene palette — a warm bone/brass bias rather than a
+    // colour wash, so the cloud still reads as a photograph of a person. Detail
+    // burns hotter so features survive the additive blend.
     const gain = 0.46 + detail * 0.95
-    colors[n * 3] = (r * 0.5 + l * 0.2) * gain
-    colors[n * 3 + 1] = (g * 0.62 + l * 0.38) * gain
-    colors[n * 3 + 2] = (b * 0.66 + l * 0.54 + 0.1) * gain
+    colors[n * 3] = (r * 0.66 + l * 0.46 + 0.05) * gain
+    colors[n * 3 + 1] = (g * 0.6 + l * 0.34 + 0.02) * gain
+    colors[n * 3 + 2] = (b * 0.52 + l * 0.18) * gain
 
     const fade = 1 - Math.max(0, v - 0.58) * 1.3
     scales[n] = (0.5 + detail * 1.15) * Math.max(0.25, fade)

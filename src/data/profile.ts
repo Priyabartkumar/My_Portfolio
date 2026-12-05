@@ -24,12 +24,10 @@ export const profile = {
   availability: 'Available for work',
   portrait: '/assets/portrait.webp',
 
-  /**
-   * Drop a PDF at `public/assets/resume.pdf` and the Resume button in the
-   * contact section lights up automatically. Leave it absent and the button
-   * is not rendered — nothing 404s.
-   */
+  /** Ships from `public/assets/resume.pdf`; replace that file to update it. */
   resumeUrl: '/assets/resume.pdf',
+  /** The name the file lands under in the visitor's downloads folder. */
+  resumeFilename: 'Priyabart_Kumar_Resume.pdf',
 
   email: 'imprkumar@gmail.com',
   links: {

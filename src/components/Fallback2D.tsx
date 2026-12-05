@@ -71,7 +71,7 @@ export function Fallback2D() {
             className="mx-auto w-48 max-w-full md:w-full"
             style={{
               filter:
-                'grayscale(0.5) contrast(1.1) brightness(0.86) sepia(0.25) hue-rotate(155deg) saturate(1.4)',
+                'grayscale(0.28) contrast(1.12) brightness(0.9) saturate(0.88) sepia(0.08)',
               WebkitMaskImage: 'linear-gradient(to bottom, #000 55%, transparent 92%)',
               maskImage: 'linear-gradient(to bottom, #000 55%, transparent 92%)',
             }}
@@ -80,13 +80,13 @@ export function Fallback2D() {
             <span className="label">
               Portfolio / {profile.graduationYear} · B.Tech CSE
             </span>
-            <h1 className="mt-3 font-display text-[clamp(2.2rem,7vw,4.5rem)] leading-[0.92] font-medium tracking-tight text-ink">
-              PRIYABART
-              <span className="block text-ink-dim">
-                KUMAR<span className="text-cyan-core">.</span>
+            <h1 className="mt-3 font-display text-[clamp(2.4rem,7.4vw,4.8rem)] leading-[0.94] font-normal tracking-[-0.015em] text-ink">
+              Priyabart
+              <span className="block italic text-ink-dim">
+                Kumar<span className="text-signal not-italic">.</span>
               </span>
             </h1>
-            <p className="mt-6 max-w-lg font-display text-lg leading-snug font-light text-ink">
+            <p className="mt-6 max-w-lg font-display text-xl leading-snug text-ink">
               {profile.headline}
             </p>
             <p className="mt-3 max-w-lg text-sm leading-relaxed text-ink-dim">
@@ -103,8 +103,8 @@ export function Fallback2D() {
       <section id="work" className="border-t border-hairline px-5 py-20 sm:px-8" aria-label="Projects">
         <div className="mx-auto max-w-5xl">
           <span className="label">03 / Projects</span>
-          <h2 className="mt-3 font-display text-3xl font-light text-ink">
-            Every connection is <span className="text-cyan-core">something I&rsquo;ve built.</span>
+          <h2 className="mt-3 font-display text-4xl font-normal text-ink">
+            Every connection is <span className="text-signal">something I&rsquo;ve built.</span>
           </h2>
 
           <ul className="mt-10 space-y-5">
@@ -124,7 +124,7 @@ export function Fallback2D() {
                       <span className="label">In progress</span>
                     )}
                   </div>
-                  <h3 className="mt-2 font-display text-xl font-medium text-ink">{p.name}</h3>
+                  <h3 className="mt-2 font-display text-xl font-normal text-ink">{p.name}</h3>
                   <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-dim">
                     {p.fullDescription}
                   </p>
@@ -175,13 +175,13 @@ export function Fallback2D() {
       <section id="stack" className="border-t border-hairline px-5 py-20 sm:px-8" aria-label="Skills">
         <div className="mx-auto max-w-5xl">
           <span className="label">05 / Stack</span>
-          <h2 className="mt-3 font-display text-3xl font-light text-ink">
-            The <span className="text-cyan-core">tools</span> I reach for.
+          <h2 className="mt-3 font-display text-4xl font-normal text-ink">
+            The <span className="text-signal">tools</span> I reach for.
           </h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {skillGroups.map((g) => (
               <div key={g.id} className="glass rounded-xl p-5">
-                <h3 className="flex items-center gap-2 font-display text-sm font-medium text-ink">
+                <h3 className="flex items-center gap-2 font-body text-sm font-medium text-ink">
                   <span
                     className="h-2 w-2 rounded-full"
                     style={{ background: clusterById[g.cluster].color }}

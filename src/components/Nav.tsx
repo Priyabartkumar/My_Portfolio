@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { profile } from '../data/profile'
+import { DownloadIcon } from './ContactSection'
 
 const LINKS = [
   { href: '#work', label: 'Neurons' },
@@ -34,7 +35,7 @@ export function Nav() {
     <>
       <a
         href="#work"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:rounded focus:bg-cyan-core focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-void"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:rounded focus:bg-signal focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-void"
       >
         Skip to projects
       </a>
@@ -53,8 +54,8 @@ export function Nav() {
             className="group flex items-center gap-2.5 font-mono text-xs tracking-[0.2em] text-ink"
           >
             <span className="relative flex h-2 w-2">
-              <span className="absolute inset-0 rounded-full bg-cyan-core anim-pulse" />
-              <span className="absolute -inset-1 rounded-full border border-cyan-core/40" />
+              <span className="absolute inset-0 rounded-full bg-signal anim-pulse" />
+              <span className="absolute -inset-1 rounded-full border border-signal/40" />
             </span>
             [{profile.initials}]
           </a>
@@ -64,7 +65,7 @@ export function Nav() {
               <li key={l.href}>
                 <a
                   href={l.href}
-                  className="font-mono text-[0.68rem] tracking-[0.22em] text-ink-dim uppercase transition-colors hover:text-cyan-core"
+                  className="font-mono text-[0.68rem] tracking-[0.22em] text-ink-dim uppercase transition-colors hover:text-signal"
                 >
                   {l.label}
                 </a>
@@ -72,10 +73,19 @@ export function Nav() {
             ))}
           </ul>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
+            <a
+              href={profile.resumeUrl}
+              download={profile.resumeFilename}
+              className="hidden items-center gap-1.5 rounded-full border border-signal/35 px-3.5 py-1.5 font-mono text-[0.6rem] tracking-[0.2em] text-signal uppercase transition-colors hover:bg-signal/12 sm:flex"
+            >
+              <DownloadIcon />
+              Résumé
+            </a>
+
             <a
               href="#contact"
-              className="hidden items-center gap-2 rounded-full border border-cluster-web3/35 bg-cluster-web3/8 px-3.5 py-1.5 font-mono text-[0.6rem] tracking-[0.2em] text-cluster-web3 uppercase transition-colors hover:bg-cluster-web3/16 sm:flex"
+              className="hidden items-center gap-2 rounded-full border border-cluster-web3/35 bg-cluster-web3/8 px-3.5 py-1.5 font-mono text-[0.6rem] tracking-[0.2em] text-cluster-web3 uppercase transition-colors hover:bg-cluster-web3/16 md:flex"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-cluster-web3 anim-pulse" />
               Available
@@ -119,9 +129,19 @@ export function Nav() {
             ))}
             <li>
               <a
+                href={profile.resumeUrl}
+                download={profile.resumeFilename}
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-2 font-display text-lg text-ink"
+              >
+                Résumé <DownloadIcon />
+              </a>
+            </li>
+            <li>
+              <a
                 href={`mailto:${profile.email}`}
                 onClick={() => setOpen(false)}
-                className="font-mono text-xs tracking-[0.2em] text-cyan-core uppercase"
+                className="font-mono text-xs tracking-[0.2em] text-signal uppercase"
               >
                 {profile.email}
               </a>

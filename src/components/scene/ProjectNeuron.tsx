@@ -90,7 +90,7 @@ export function ProjectNeuron({ project, position, onActivate }: Props) {
         },
       }),
       coreMat: new THREE.MeshBasicMaterial({
-        color: color.clone().lerp(new THREE.Color('#ffffff'), 0.45),
+        color: color.clone().lerp(new THREE.Color('#fff4e2'), 0.45),
         transparent: true,
         opacity: 0,
         depthWrite: false,
@@ -205,7 +205,7 @@ export function ProjectNeuron({ project, position, onActivate }: Props) {
             >
               {cluster.shortName} · {project.category}
             </div>
-            <div className="mt-1 font-display text-[0.95rem] leading-tight font-medium text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+            <div className="mt-1 font-body text-[0.92rem] leading-tight font-medium text-ink drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
               {project.name}
             </div>
             <div className="mx-auto mt-1.5 h-px w-10 opacity-70" style={{ background: cluster.color }} />

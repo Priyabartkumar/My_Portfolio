@@ -90,7 +90,7 @@ function ImmersiveSite() {
       {/* Scene boot: a hairline that retires once the particles exist. */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none fixed inset-x-0 top-0 z-[60] h-px origin-left bg-linear-to-r from-transparent via-cyan-core to-transparent transition-opacity duration-700 ${
+        className={`pointer-events-none fixed inset-x-0 top-0 z-[60] h-px origin-left bg-linear-to-r from-transparent via-signal to-transparent transition-opacity duration-700 ${
           sceneReady ? 'opacity-0' : 'opacity-100 anim-pulse'
         }`}
       />
@@ -102,8 +102,8 @@ function Footer() {
   return (
     <footer className="relative z-10 flex flex-col items-center justify-between gap-3 border-t border-hairline bg-void px-5 py-6 font-mono text-[0.58rem] tracking-[0.2em] text-ink-faint uppercase sm:flex-row sm:px-8">
       <span>{profile.name}</span>
-      <span className="hidden sm:block">Designed &amp; built from scratch</span>
-      <span>// end_of_line</span>
+      <span className="hidden sm:block">React · Three.js · GLSL — written by hand</span>
+      <span>{new Date().getFullYear()}</span>
     </footer>
   )
 }

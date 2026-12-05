@@ -42,8 +42,10 @@ export function HeroSection() {
               height={1467}
               className="h-full w-auto object-contain"
               style={{
+                // A print grade, not a colour wash: pulled down and slightly
+                // desaturated so it sits in the graphite, still a photograph.
                 filter:
-                  'grayscale(0.55) contrast(1.12) brightness(0.82) sepia(0.28) hue-rotate(155deg) saturate(1.5)',
+                  'grayscale(0.28) contrast(1.14) brightness(0.86) saturate(0.88) sepia(0.08)',
                 // The shirt is a big flat white mass against the void — retire it
                 // early so the face, not the collar, owns the frame.
                 WebkitMaskImage: 'linear-gradient(to bottom, #000 38%, transparent 76%)',
@@ -58,7 +60,7 @@ export function HeroSection() {
               className="absolute inset-0 -z-10 blur-3xl"
               style={{
                 background:
-                  'radial-gradient(42% 42% at 50% 32%, rgba(0,229,255,0.32), rgba(124,92,255,0.15) 55%, transparent 72%)',
+                  'radial-gradient(42% 42% at 50% 34%, rgba(232,163,60,0.3), rgba(79,163,140,0.12) 56%, transparent 74%)',
               }}
             />
           </div>
@@ -84,28 +86,28 @@ export function HeroSection() {
           </div>
 
           {/* The name sits across the chest, never across the face. */}
-          <div className="mx-auto mt-[min(25svh,19rem)] w-full max-w-6xl">
+          <div className="mx-auto mt-[min(34svh,20rem)] w-full max-w-6xl">
             <h1 className="sr-only">
               {profile.name} — {profile.role}
             </h1>
 
             <p
               aria-hidden="true"
-              className="text-center font-display text-[clamp(2.7rem,10.5vw,8.6rem)] leading-[0.84] font-medium tracking-[-0.045em] text-ink"
+              className="text-center font-display text-[clamp(2.7rem,9.6vw,8rem)] leading-[0.88] font-normal tracking-[-0.02em] text-ink"
               style={{
-                textShadow: '0 0 90px rgba(4,6,15,0.98), 0 2px 36px rgba(4,6,15,0.95)',
+                textShadow: '0 0 90px rgba(10,11,10,0.98), 0 2px 36px rgba(10,11,10,0.95)',
               }}
             >
-              PRIYABART
-              <span className="block text-ink-dim">
-                KUMAR<span className="text-cyan-core">.</span>
+              Priyabart
+              <span className="block italic text-ink-dim">
+                Kumar<span className="text-signal not-italic">.</span>
               </span>
             </p>
           </div>
 
           {/* Pushed to the foot of the stage so the portrait keeps the middle. */}
           <div className="mx-auto mt-auto grid w-full max-w-6xl gap-4 pt-8 md:grid-cols-[1fr_auto] md:items-end md:gap-12">
-            <p className="max-w-lg font-display text-[clamp(1.05rem,2.1vw,1.45rem)] leading-[1.22] font-light text-balance text-ink">
+            <p className="max-w-lg font-display text-[clamp(1.2rem,2.3vw,1.62rem)] leading-[1.2] font-normal text-balance text-ink">
               {profile.headline}
             </p>
             <p className="max-w-[20rem] text-[0.82rem] leading-relaxed text-ink-dim md:text-right">
@@ -121,7 +123,7 @@ export function HeroSection() {
             <div className="flex flex-col items-center gap-2" aria-hidden="true">
               <span className="label">Scroll</span>
               <span className="relative block h-10 w-px overflow-hidden bg-hairline">
-                <span className="absolute inset-x-0 h-4 bg-linear-to-b from-transparent via-cyan-core to-transparent anim-scroll-hint" />
+                <span className="absolute inset-x-0 h-4 bg-linear-to-b from-transparent via-signal to-transparent anim-scroll-hint" />
               </span>
             </div>
 
@@ -163,10 +165,10 @@ function Caption({
       }`}
       style={{ ...style, willChange: 'opacity' }}
     >
-      <span className="label block text-cyan-core/70">{kicker}</span>
+      <span className="label block text-signal/70">{kicker}</span>
       <p
-        className="mx-auto mt-3 max-w-2xl font-display text-[clamp(1.4rem,4.2vw,2.8rem)] leading-tight font-light text-balance text-ink"
-        style={{ textShadow: '0 2px 40px rgba(4,6,15,0.95)' }}
+        className="mx-auto mt-3 max-w-2xl font-display text-[clamp(1.5rem,4.4vw,3rem)] leading-[1.1] font-normal text-balance text-ink"
+        style={{ textShadow: '0 2px 40px rgba(10,11,10,0.95)' }}
       >
         {children}
       </p>

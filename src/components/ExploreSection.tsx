@@ -24,9 +24,9 @@ export function ExploreSection({ onOpenProject }: { onOpenProject: (id: string) 
         <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
           <div data-reveal className="max-w-md">
             <span className="label">03 / Neurons</span>
-            <h2 className="mt-2 font-display text-[clamp(1.6rem,3.6vw,2.6rem)] leading-[1.05] font-light text-ink">
+            <h2 className="mt-2 font-display text-[clamp(1.8rem,3.9vw,2.8rem)] leading-[1.06] font-normal text-ink">
               Every connection is
-              <span className="block text-cyan-core">something I&rsquo;ve built.</span>
+              <span className="block text-signal">something I&rsquo;ve built.</span>
             </h2>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-dim">
               Rotate through the structure, then open a neuron — on the model or in the list — to
@@ -69,7 +69,7 @@ export function ExploreSection({ onOpenProject }: { onOpenProject: (id: string) 
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                className="label transition-colors hover:text-cyan-core"
+                className="label transition-colors hover:text-signal"
               >
                 Release focus ✕
               </button>
@@ -94,7 +94,7 @@ export function ExploreSection({ onOpenProject }: { onOpenProject: (id: string) 
                     onFocus={() => setHovered(p.id)}
                     onBlur={() => setHovered(null)}
                     aria-pressed={isActive}
-                    className={`glass holo-sheen relative h-full w-full overflow-hidden rounded-lg p-3.5 text-left transition-all duration-300 ${
+                    className={`glass panel-grain relative h-full w-full overflow-hidden rounded-lg p-3.5 text-left transition-all duration-300 ${
                       isActive || isHot ? 'translate-y-[-2px]' : 'opacity-85 hover:opacity-100'
                     }`}
                     style={{
@@ -126,7 +126,7 @@ export function ExploreSection({ onOpenProject }: { onOpenProject: (id: string) 
                         </span>
                       )}
                     </span>
-                    <span className="mt-1.5 block font-display text-[0.95rem] leading-tight font-medium text-ink">
+                    <span className="mt-1.5 block font-body text-[0.92rem] leading-tight font-medium tracking-[-0.01em] text-ink">
                       {p.name}
                     </span>
                     <span className="mt-1 line-clamp-2 block text-xs leading-snug text-ink-dim">
@@ -166,8 +166,8 @@ function FilterChip({
         active ? 'text-void' : 'text-ink-dim hover:text-ink'
       }`}
       style={{
-        borderColor: active ? (color ?? 'var(--color-cyan-core)') : 'var(--color-hairline)',
-        background: active ? (color ?? 'var(--color-cyan-core)') : 'transparent',
+        borderColor: active ? (color ?? 'var(--color-signal)') : 'var(--color-hairline)',
+        background: active ? (color ?? 'var(--color-signal)') : 'transparent',
       }}
     >
       {children}

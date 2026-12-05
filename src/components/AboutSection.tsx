@@ -3,17 +3,17 @@ import { projects } from '../data/projects'
 
 const PILLARS = [
   {
-    icon: '⚙',
+    mark: 'i',
     title: 'Engineer-first',
     body: 'I architect systems before I write a line of code — clean APIs, typed contracts, scalable structure.',
   },
   {
-    icon: '✦',
-    title: 'AI-native',
-    body: 'From RAG agents to fine-tuning, I treat LLMs as primitives in the modern stack, not magic.',
+    mark: 'ii',
+    title: 'AI as a primitive',
+    body: 'From RAG agents to fine-tuning, I treat LLMs as parts in the stack, not magic.',
   },
   {
-    icon: '◈',
+    mark: 'iii',
     title: `Graduated ${profile.graduationYear}`,
     body: 'Computer Science & Engineering. Hungry, fast-moving, and serious about craft.',
   },
@@ -30,10 +30,10 @@ export function AboutSection() {
         <div className="grid gap-12 md:grid-cols-[1.1fr_0.9fr] md:gap-16">
           <div data-reveal>
             <span className="label">04 / About</span>
-            <h2 className="mt-3 font-display text-[clamp(1.9rem,4.4vw,3.2rem)] leading-[1.02] font-light text-balance text-ink">
+            <h2 className="mt-3 font-display text-[clamp(2.1rem,4.8vw,3.5rem)] leading-[1.04] font-normal text-balance text-ink">
               I build software that
-              <span className="text-cyan-core"> thinks</span> — and
-              <span className="text-violet-soft"> ships fast.</span>
+              <span className="text-signal"> thinks</span> — and
+              <span className="text-verdigris"> ships fast.</span>
             </h2>
             <p className="mt-6 max-w-xl leading-relaxed text-ink-dim">
               I&rsquo;m {profile.name}, a Computer Science engineer. {profile.intro}
@@ -59,12 +59,12 @@ export function AboutSection() {
               key={p.title}
               data-reveal
               style={{ ['--reveal-delay' as string]: `${i * 110}ms` }}
-              className="glass rounded-xl p-6"
+              className="glass panel-grain relative overflow-hidden rounded-xl p-6"
             >
-              <span aria-hidden="true" className="block text-xl text-cyan-core">
-                {p.icon}
+              <span aria-hidden="true" className="numeral block">
+                {p.mark}.
               </span>
-              <h3 className="mt-4 font-display text-base font-medium text-ink">{p.title}</h3>
+              <h3 className="mt-4 font-body text-[0.95rem] font-medium tracking-[-0.01em] text-ink">{p.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-dim">{p.body}</p>
             </li>
           ))}
@@ -81,7 +81,7 @@ function Fact({ term, value, accent }: { term: string; value: string; accent?: b
     >
       <dt className="label">{term}</dt>
       <dd
-        className={`mt-1.5 font-display text-sm font-medium ${accent ? 'text-cluster-web3' : 'text-ink'}`}
+        className={`mt-1.5 font-body text-sm font-medium ${accent ? 'text-cluster-web3' : 'text-ink'}`}
       >
         {value}
       </dd>

@@ -26,7 +26,8 @@ export interface BrainGraph {
   linksByProject: Record<string, number[]>
 }
 
-const NEUTRAL = new THREE.Color('#6d8ec9')
+// Warm ash: unassigned neurons read as graphite dust, not blue plasma.
+const NEUTRAL = new THREE.Color('#8a8171')
 
 export function buildGraph(fieldCount: number): BrainGraph {
   const clusterColor = Object.fromEntries(

@@ -153,7 +153,7 @@ export function SceneRoot({ onOpenProject, onReady, onFail }: Props) {
         }}
         camera={{ fov: 42, near: 0.05, far: 140, position: [0, 0.08, 6.6] }}
         onCreated={({ gl }) => {
-          gl.setClearColor(new THREE.Color('#04060f'), 1)
+          gl.setClearColor(new THREE.Color('#0a0b0a'), 1)
           gl.toneMapping = THREE.ACESFilmicToneMapping
           gl.toneMappingExposure = 1.05
         }}
